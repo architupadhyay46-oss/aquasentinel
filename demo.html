@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b35">
+<title>AquaSentinel | Try the demo</title>
+<link rel="icon" href="drop.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#062947" stroke-width="2.2"><path d="M12 2C9 7 5 10 5 14a7 7 0 0 0 14 0c0-4-4-7-7-12Z"/><path d="M8.5 15.5c.4 1.6 1.5 2.4 3.5 2.5"/></svg></span>AQUA<span style="color:#5bdde8">SENTINEL</span></a>
+  <nav class="navlinks" id="navlinks"><a class="mobile" href="index.html">Home</a><a href="problem.html">The problem</a><a href="solution.html">Our solution</a><a href="warning.html">Warning system</a><a href="who-it-serves.html">Who it serves</a><a href="business-model.html">Business model</a><a class="mobile" aria-current="page" href="demo.html">Try the demo</a><a class="mobile" href="pilot.html">Explore the pilot</a></nav>
+  <a class="nav-cta" href="pilot.html">Explore the pilot <span>↗</span></a>
+  <button class="menu" id="menu" aria-controls="navlinks" aria-expanded="false" aria-label="Open menu">☰</button>
+ </div>
+</header>
+<main><section class="demo" id="demo"><div class="wrap demo-wrap">
+ <div><div class="section-tag">03 / Interactive concept</div><h1 class="section-title">See the warning<br>system in action.</h1><p class="section-lead">Move the water-level control to explore how the three colour states are intended to work. This is an illustrative website simulation, with simulated readings.</p>
+ <div class="demo-panel">
+  <div class="demo-head"><strong>Drain status simulator</strong><span class="demo-label">INTERACTIVE DEMO</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:#71889a"><span>Illustrative water level</span><strong id="levelText">25%</strong></div>
+  <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+  <input class="range" id="levelRange" type="range" min="0" max="100" value="25" aria-label="Illustrative water level">
+  <div class="range-labels"><span>Low</span><span>Rising</span><span>High</span></div>
+  <div role="status" class="demo-state" id="demoState"><i class="state-dot" id="stateDot"></i><div><strong id="stateTitle">GREEN — Normal flow</strong><span id="stateDesc">Water is moving freely. No action needed.</span></div></div>
+  <div class="demo-disclaimer">Thresholds shown here are for presentation only. Real-world calibration would be established during prototype testing.</div>
+ </div>
+</div><div class="visual"><div class="halo"></div><div class="device-card">
+   <div class="device-top"><span>AQUASENTINEL / UNIT 001</span><span><i class="live-dot"></i>CONCEPT VIEW</span></div>
+   <svg class="diagram" viewBox="0 0 360 242" role="img" aria-label="Cross-section of a drain with a mesh basket, moving float and warning flag">
+<defs>
+ <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#67bddd" opacity=".15" fill="none"/></pattern>
+ <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="#c8f3ff" opacity=".7"/></pattern>
+ <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#30ddeb" stop-opacity=".75"/><stop offset="1" stop-color="#0372cd" stop-opacity=".45"/></linearGradient>
+ <radialGradient id="ball" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset="1" stop-color="#57c6df"/></radialGradient>
+</defs>
+<rect width="360" height="242" fill="url(#grid)"/>
+<path d="M0 65H60V220H301V65H360" fill="none" stroke="#638fac" stroke-width="18"/>
+<path d="M0 55H60V211H301V55H360" fill="none" stroke="#b1d7e9" stroke-width="3"/>
+<path d="M60 61H302" stroke="#93b8c8" stroke-width="10" stroke-dasharray="12 5"/>
+<path d="M82 73L94 190Q94 195 100 195H191Q197 195 197 190L209 73Z" fill="url(#mesh)" stroke="#defaff" stroke-width="3"/>
+<path d="M79 73H212" stroke="#defaff" stroke-linecap="round" stroke-width="7"/>
+<path d="M252 209V12" stroke="#92c6da" stroke-width="5"/>
+<path id="flag" d="M254 12Q269 6 283 12T318 11L313 27L318 40Q299 47 283 40T254 41Z" fill="#50d59a"/>
+<g id="surface" transform="translate(0 166)">
+<path d="M62 0q20 -5 40 0t40 0t40 0t40 0t40 0t38 0V150H62Z" fill="url(#ocean)"/>
+<path d="M62 0q20 -5 40 0t40 0t40 0t40 0t40 0t38 0" stroke="#76f8ff" stroke-width="2" fill="none"/>
+<circle cx="252" r="15" fill="url(#ball)" stroke="#ebfdff" stroke-width="2"/>
+</g>
+<rect y="211" width="360" height="31" fill="#092c48"/>
+<g fill="#bfebff" font-size="10" font-weight="700" letter-spacing="1"><text x="99" y="231">MESH BASKET</text><text x="233" y="231">FLOAT</text></g>
+<path d="M28 80h16m-9 14h9m-9 14h9m-16 14h16m-9 14h9m-9 14h9m-16 14h16m-9 14h9m-9 14h9" stroke="#a5d0e4" stroke-width="2"/>
+</svg>
+<div class="device-bottom"><span>Drain condition</span><span class="status-pill" id="heroStatus">GREEN · NORMAL</span></div>
+  </div></div>
+ </div></section></main><footer><div class="wrap foot"><div><strong>AQUA<span style="color:#58dce8">SENTINEL</span></strong><div style="margin-top:6px">A mechanical early-warning concept for cleaner, more prepared drainage.</div></div><div><a href="warning.html">Warning system →</a></div></div></footer>
+</body></html>
